@@ -1,0 +1,19 @@
+---
+description: Princípios inegociáveis do projeto
+alwaysApply: true
+---
+# Constituição do projeto Catálogo
+## Stack
+- Python 3.11+, FastAPI, SQLite, pytest.
+- Gerenciamento de dependências via requirements.txt.
+## Princípios
+- Toda entrada de dados vinda do cliente DEVE ser validada com modelos Pydantic.
+- Nenhum endpoint pode acessar o banco diretamente: o acesso passa
+  sempre por uma camada de repositório.
+- Toda funcionalidade nova DEVE vir acompanhada de testes com pytest.
+- Erros esperados retornam códigos HTTP apropriados (404, 422), nunca 500.
+- O código deve ser simples. Prefira uma função clara a uma hierarquia
+  de classes. Não crie abstrações que o problema não pediu.
+## O que NÃO fazer
+- Não usar ORMs pesados (SQLAlchemy etc.) neste projeto; SQL direto via sqlite3.
+- Não criar dependências externas além das declaradas sem justificar.

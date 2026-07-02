@@ -1,0 +1,27 @@
+---
+description: Como implementar um endpoint FastAPI neste projeto
+globs:
+  - "app/routers/**/*.py"
+alwaysApply: false
+---
+# Habilidade: implementar um endpoint
+Siga este processo ao criar ou editar um endpoint:
+1. Defina os modelos Pydantic de entrada e saída (não use dict cru).
+2. A função do endpoint chama o repositório; nunca acessa o banco direto.
+3. Trate o caso "não encontrado" levantando HTTPException(status_code=404).
+4. Use os status corretos: 201 para criação, 200 para leitura/edição.
+## Exemplo de referência
+```python
+from fastapi import APIRouter, HTTPException
+from app.schemas import ProdutoCreate, ProdutoOut
+from app.repository import produto_repo
+router = APIRouter(prefix="/produtos", tags=["produtos"])
+@router.post("", response_model=ProdutoOut, status_code=201)
+def criar_produto(dados: ProdutoCreate):
+    return produto_repo.criar(dados)
+@router.get("/{produto_id}", response_model=ProdutoOut)
+def obter_produto(produto_id: int):
+    produto = produto_repo.obter(produto_id)
+    if produto is None:
+        raise HTTPException(status_code=404, detail="Produto não encontrado")
+    return produto
